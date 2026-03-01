@@ -1,0 +1,48 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - run: npm run build --workspaces --if-present
+
+      - run: npm run typecheck --workspaces --if-present
+
+      - name: Publish changed packages
+        run: |
+          for pkg in packages/*/; do
+            if [ -f "$pkg/package.json" ]; then
+              name=$(node -p "require('./$pkg/package.json').name")
+              local_version=$(node -p "require('./$pkg/package.json').version")
+
+              # Check if this version already published
+              published_version=$(npm view "$name" version 2>/dev/null || echo "0.0.0")
+
+              if [ "$local_version" != "$published_version" ]; then
+                echo "Publishing $name@$local_version (registry has $published_version)"
+                cd "$pkg"
+                npm publish
+                cd -
+              else
+                echo "Skipping $name@$local_version (already published)"
+              fi
+            fi
+          done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

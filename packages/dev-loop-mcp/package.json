@@ -1,5 +1,5 @@
 {
-  "name": "dev-loop-mcp",
+  "name": "@dev-loop/mcp",
   "version": "0.1.0",
   "description": "Config-driven MCP server for local dev environment management",
   "type": "module",
@@ -31,9 +31,12 @@
   },
   "files": ["dist", "README.md", "LICENSE"],
   "keywords": ["mcp", "dev-environment", "docker", "tailscale", "claude", "dev-tools"],
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/r2d2/dev-loop-mcp"
+    "url": "https://github.com/asabedia/dev-loop-mcp"
   },
   "engines": {
     "node": ">=18"
