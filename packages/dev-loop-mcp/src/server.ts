@@ -8,7 +8,7 @@ import { ProcessManager } from "./process-manager.js"
 import { DockerOrchestrator } from "./docker.js"
 import { TailscaleHelper } from "./tailscale.js"
 import { checkHealth, waitForHealthy } from "./health.js"
-import { loadAdapter, validateAdapterEnv } from "./adapter.js"
+import { loadAdapter } from "./adapter.js"
 import { exec as execCb } from "node:child_process"
 import { promisify } from "node:util"
 
@@ -28,7 +28,8 @@ export async function createDevMcpServer(config: DevLoopConfig, projectRoot: str
     }
   }
 
-  if (adapter) validateAdapterEnv(adapter, { ...process.env, ...env } as Record<string, string>)
+  // Note: adapter env validation deferred to tool invocation time
+  // so missing env vars don't block unrelated tools
 
   // Build tool context factory
   function buildToolContext(): ToolContext {
@@ -309,7 +310,17 @@ export async function createDevMcpServer(config: DevLoopConfig, projectRoot: str
 
         default: {
           if (adapter?.tools?.[name]) {
-            const result = await adapter.tools[name].execute(buildToolContext())
+            const tool = adapter.tools[name]
+            // Validate requiredEnv at invocation time
+            if (tool.requiredEnv) {
+              const resolvedEnv = { ...process.env, ...env } as Record<string, string>
+              for (const envVar of tool.requiredEnv) {
+                if (!resolvedEnv[envVar]) {
+                  return error(`Tool '${name}' requires env var '${envVar}' but it's not set. Add it to .env`)
+                }
+              }
+            }
+            const result = await tool.execute(buildToolContext())
             return json(result)
           }
           return error(`Unknown tool: ${name}`)

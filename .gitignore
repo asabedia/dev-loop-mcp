@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .logs/
+.dev-loop/
 *.log
 .env
 .env.local

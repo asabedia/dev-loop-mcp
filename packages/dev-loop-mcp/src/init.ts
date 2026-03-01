@@ -193,6 +193,16 @@ export async function runInit(projectRoot: string): Promise<void> {
   writeFileSync(mcpPath, JSON.stringify(mcpConfig, null, 2) + "\n")
   console.log(`  Updated: .mcp.json`)
 
+  // Add .dev-loop/ to .gitignore if not already there
+  const gitignorePath = resolve(projectRoot, ".gitignore")
+  if (existsSync(gitignorePath)) {
+    const gitignore = readFileSync(gitignorePath, "utf-8")
+    if (!gitignore.includes(".dev-loop/")) {
+      writeFileSync(gitignorePath, gitignore.trimEnd() + "\n.dev-loop/\n")
+      console.log(`  Updated: .gitignore (added .dev-loop/)`)
+    }
+  }
+
   console.log(`\nDone! Open Claude Code in this project to use dev-loop-mcp.`)
   console.log(`Edit dev-loop.config.yaml to customize services, ports, and health checks.`)
 }
