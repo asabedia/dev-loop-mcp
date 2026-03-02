@@ -7,3 +7,7 @@ export {
   verifyWebhookSignature,
   type AgentSessionPayload,
 } from "./webhook-handler.js"
+export { getBuiltinWorkflows, routeByLabels } from "./workflows/router.js"
+export { FeatureRefinementWorkflow } from "./workflows/feature-refinement.js"
+export { EngineeringWorkflow } from "./workflows/engineering.js"
+export { LegacyWorkflow } from "./workflows/legacy.js"
