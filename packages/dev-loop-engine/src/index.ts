@@ -1,3 +1,4 @@
+// Types
 export type {
   Workflow,
   PhaseConfig,
@@ -11,9 +12,22 @@ export type {
   EngineEvents,
 } from "./types.js"
 
+// Permissions
 export { PermissionModel, type ToolDecision } from "./permissions.js"
+
+// Approval
 export {
   ApprovalGate,
   parseApprovalMessage,
   type ApprovalResult,
 } from "./approval.js"
+
+// Claude Bridge
+export {
+  ClaudeBridge,
+  type BridgeConfig,
+  type QueryOptions,
+} from "./claude-bridge.js"
+
+// Engine
+export { WorkflowEngine } from "./engine.js"
