@@ -1,0 +1,46 @@
+{
+  "name": "@dev-loop/linear",
+  "version": "0.1.0",
+  "description": "Linear connector for dev-loop — webhooks, agent sessions, MCP tools",
+  "type": "module",
+  "bin": {
+    "dev-loop-linear": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dev-loop/engine": "^0.1.0",
+    "@linear/sdk": "^75.0.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.0",
+    "open": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/express": "^5.0.0",
+    "typescript": "^5.6.0"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asabedia/dev-loop-mcp"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
