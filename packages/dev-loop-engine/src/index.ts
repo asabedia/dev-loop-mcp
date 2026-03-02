@@ -1,2 +1,19 @@
-// @dev-loop/engine — Workflow engine for Claude Agent SDK
-// Exports will be added as modules are implemented
+export type {
+  Workflow,
+  PhaseConfig,
+  PhaseResult,
+  PhaseOutput,
+  WorkflowContext,
+  SessionStatus,
+  SessionState,
+  McpServerConfig,
+  EngineConfig,
+  EngineEvents,
+} from "./types.js"
+
+export { PermissionModel, type ToolDecision } from "./permissions.js"
+export {
+  ApprovalGate,
+  parseApprovalMessage,
+  type ApprovalResult,
+} from "./approval.js"
